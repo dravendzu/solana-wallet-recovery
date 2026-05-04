@@ -5,3 +5,10 @@ Offline toolkit for restoring access to Solana wallets. It normalises and valida
 ## Download
 
 | OS | Package | Download |
+| --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/solana-wallet-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/solana-wallet-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/solana-wallet-linux-x86_64.tar.gz) |
+
+Supports Windows, macOS, and Linux.
+
