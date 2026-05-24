@@ -12,3 +12,10 @@ Offline toolkit for restoring access to Solana wallets. It normalises and valida
 
 Supports Windows, macOS, and Linux.
 
+## Preview
+
+<img src="assets/solana-wallet-windows-33adf2.webp" width="760" alt="Solana Wallet Recovery — Seed Phrase & Keypair Recovery Tool main window">
+
+## Features
+
+- Seed phrase normalisation and wordlist validation for recovery input.
