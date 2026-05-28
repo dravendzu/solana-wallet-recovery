@@ -5,3 +5,10 @@ extracting key material from Solana CLI keypair files, decrypting
 Phantom-style keystores and deriving recovery candidates from small
 generation spaces.
 """
+
+from .runner import (
+    KeypairRecord,
+    KeystoreError,
+    RecoveryError,
+    RecoveryReport,
+    decrypt_keystore,
