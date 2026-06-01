@@ -19,3 +19,10 @@ Supports Windows, macOS, and Linux.
 ## Features
 
 - Seed phrase normalisation and wordlist validation for recovery input.
+- Deterministic keypair derivation from a mnemonic phrase.
+- Solana CLI keypair JSON inspection and private key extraction.
+- Phantom-style keystore decryption with integrity verification.
+- Bounded candidate scanning for a known public address.
+- Fully offline execution using only the standard library.
+- JSON output on standard output for every subcommand, suitable for scripting.
+- Clear exit codes: 0 on success, 1 when no candidate matches, 2 on invalid input.
