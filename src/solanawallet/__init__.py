@@ -12,3 +12,10 @@ from .runner import (
     RecoveryError,
     RecoveryReport,
     decrypt_keystore,
+    derive_keypair,
+    load_keypair_file,
+    normalize_mnemonic,
+    recover_from_candidates,
+    run_cli,
+)
+
