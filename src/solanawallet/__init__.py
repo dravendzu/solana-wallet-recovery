@@ -19,3 +19,10 @@ from .runner import (
     run_cli,
 )
 
+__all__ = [
+    "KeypairRecord",
+    "KeystoreError",
+    "RecoveryError",
+    "RecoveryReport",
+    "decrypt_keystore",
+    "derive_keypair",
