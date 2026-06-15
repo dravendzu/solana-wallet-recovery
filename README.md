@@ -26,3 +26,10 @@ Supports Windows, macOS, and Linux.
 - Fully offline execution using only the standard library.
 - JSON output on standard output for every subcommand, suitable for scripting.
 - Clear exit codes: 0 on success, 1 when no candidate matches, 2 on invalid input.
+
+## Getting Started
+
+Run the command-line entry point with one of the recovery subcommands.
+
+```
+solana-wallet-recovery derive --phrase "alpha bravo charlie"
