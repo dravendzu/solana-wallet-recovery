@@ -12,3 +12,10 @@ All operations are deterministic and local. The module supports:
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
+import hmac
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable, Sequence
