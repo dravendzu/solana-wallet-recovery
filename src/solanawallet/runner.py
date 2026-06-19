@@ -19,3 +19,10 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Sequence
+
+BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
+class RecoveryError(Exception):
+    """Raised when recovery input is malformed or cannot be processed."""
+
