@@ -12,3 +12,10 @@ from solanawallet.runner import (
     base58_encode,
     decrypt_keystore,
     derive_keypair,
+    load_keypair_file,
+    normalize_mnemonic,
+    recover_from_candidates,
+)
+
+SAMPLE_WORDS = [
+    "alpha",
