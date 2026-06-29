@@ -26,3 +26,10 @@ BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 class RecoveryError(Exception):
     """Raised when recovery input is malformed or cannot be processed."""
 
+
+class KeystoreError(RecoveryError):
+    """Raised when a keystore cannot be decrypted or parsed."""
+
+
+@dataclass(frozen=True)
+class KeypairRecord:
