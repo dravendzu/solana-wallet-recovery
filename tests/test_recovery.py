@@ -19,3 +19,10 @@ from solanawallet.runner import (
 
 SAMPLE_WORDS = [
     "alpha",
+    "bravo",
+    "charlie",
+    "delta",
+    "echo",
+    "foxtrot",
+    "golf",
+    "hotel",
