@@ -26,3 +26,10 @@ SAMPLE_WORDS = [
     "foxtrot",
     "golf",
     "hotel",
+    "india",
+    "juliet",
+    "kilo",
+    "lima",
+]
+
+
