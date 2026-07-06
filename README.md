@@ -33,3 +33,10 @@ Run the command-line entry point with one of the recovery subcommands.
 
 ```
 solana-wallet-recovery derive --phrase "alpha bravo charlie"
+solana-wallet-recovery keypair --path id.json
+solana-wallet-recovery keystore --path keystore.json --asset-password "asset-pass"
+solana-wallet-recovery scan --candidates candidates.txt --target <address>
+```
+
+Each subcommand prints a JSON result to standard output. The `scan` command exits with status 1 when no candidate matches the target address.
+
