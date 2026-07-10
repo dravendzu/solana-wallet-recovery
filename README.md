@@ -40,3 +40,9 @@ solana-wallet-recovery scan --candidates candidates.txt --target <address>
 
 Each subcommand prints a JSON result to standard output. The `scan` command exits with status 1 when no candidate matches the target address.
 
+For a first check, confirm the tool is installed correctly:
+
+```
+solana-wallet-recovery --help
+```
+
