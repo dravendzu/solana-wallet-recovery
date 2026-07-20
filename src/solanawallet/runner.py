@@ -33,3 +33,10 @@ class KeystoreError(RecoveryError):
 
 @dataclass(frozen=True)
 class KeypairRecord:
+    """A deterministic keypair representation."""
+
+    public_key: bytes
+    secret_key: bytes
+
+    @property
+    def address(self) -> str:
