@@ -46,3 +46,10 @@ For a first check, confirm the tool is installed correctly:
 solana-wallet-recovery --help
 ```
 
+If you are validating a phrase before derivation, pass your wordlist explicitly:
+
+```
+solana-wallet-recovery derive --phrase "alpha bravo charlie" --wordlist wordlist.txt
+```
+
+## Screenshots
