@@ -40,3 +40,9 @@ class KeypairRecord:
 
     @property
     def address(self) -> str:
+        return base58_encode(self.public_key)
+
+    def to_json(self) -> str:
+        payload = list(self.secret_key)
+        return json.dumps(payload)
+
