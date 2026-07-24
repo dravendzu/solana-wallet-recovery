@@ -46,3 +46,10 @@ class KeypairRecord:
         payload = list(self.secret_key)
         return json.dumps(payload)
 
+
+@dataclass(frozen=True)
+class RecoveryReport:
+    """Result of a bounded candidate scan."""
+
+    matched: bool
+    attempts: int
