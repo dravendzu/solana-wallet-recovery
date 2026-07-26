@@ -53,3 +53,10 @@ solana-wallet-recovery derive --phrase "alpha bravo charlie" --wordlist wordlist
 ```
 
 ## Screenshots
+
+| Preview 1 | Preview 2 |
+| --- | --- |
+| <img src="assets/solana-wallet-linux-d43f1d.webp" width="280" alt="Solana Wallet Recovery — Seed Phrase & Keypair Recovery Tool run view"> | <img src="assets/solana-wallet-macos-6f33dc.png" width="280" alt="Solana Wallet Recovery — Seed Phrase & Keypair Recovery Tool run view"> |
+| <img src="assets/solana-wallet-view1-825de5.png" width="280" alt="Solana Wallet Recovery — Seed Phrase & Keypair Recovery Tool console log"> |  |
+
+<details>
