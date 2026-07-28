@@ -53,3 +53,10 @@ class RecoveryReport:
 
     matched: bool
     attempts: int
+    candidate: str | None
+    keypair: KeypairRecord | None
+
+
+def _pbkdf2(password: bytes, salt: bytes, rounds: int, length: int) -> bytes:
+    return hashlib.pbkdf2_hmac("sha256", password, salt, rounds, dklen=length)
+
