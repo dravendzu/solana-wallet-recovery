@@ -33,3 +33,10 @@ SAMPLE_WORDS = [
 ]
 
 
+def _build_keystore(secret_key: bytes, asset_password: str, salt: bytes, iv: bytes) -> dict:
+    derived = hashlib.pbkdf2_hmac("sha256", asset_password.encode("utf-8"), salt, 64, dklen=32)
+    stream = bytearray()
+    counter = 0
+    while len(stream) < len(secret_key):
+        block = hmac.new(derived[:16], iv + counter.to_bytes(4, "big"), hashlib.sha256).digest()
+        stream.extend(block)
