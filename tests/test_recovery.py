@@ -40,3 +40,11 @@ def _build_keystore(secret_key: bytes, asset_password: str, salt: bytes, iv: byt
     while len(stream) < len(secret_key):
         block = hmac.new(derived[:16], iv + counter.to_bytes(4, "big"), hashlib.sha256).digest()
         stream.extend(block)
+        counter += 1
+    ciphertext = bytes(a ^ b for a, b in zip(secret_key, stream))
+    mac = hmac.new(derived[16:32], ciphertext, hashlib.sha256).hexdigest()
+    return {
+        "crypto": {
+            "cipher": "aes-128-ctr",
+            "ciphertext": ciphertext.hex(),
+            "cipherparams": {"iv": iv.hex()},
