@@ -55,3 +55,10 @@ def _build_keystore(secret_key: bytes, asset_password: str, salt: bytes, iv: byt
     }
 
 
+class RecoveryTests(unittest.TestCase):
+    def test_normalize_and_derive_are_deterministic(self) -> None:
+        phrase = "  Alpha bravo CHARLIE delta  "
+        words = normalize_mnemonic(phrase, SAMPLE_WORDS)
+        self.assertEqual(words, ["alpha", "bravo", "charlie", "delta"])
+        first = derive_keypair(phrase, SAMPLE_WORDS)
+        second = derive_keypair("alpha bravo charlie delta", SAMPLE_WORDS)
