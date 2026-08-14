@@ -48,3 +48,10 @@ def _build_keystore(secret_key: bytes, asset_password: str, salt: bytes, iv: byt
             "cipher": "aes-128-ctr",
             "ciphertext": ciphertext.hex(),
             "cipherparams": {"iv": iv.hex()},
+            "kdf": "pbkdf2",
+            "kdfparams": {"salt": salt.hex(), "c": 64, "dklen": 32},
+            "mac": mac,
+        }
+    }
+
+
