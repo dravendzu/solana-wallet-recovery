@@ -62,3 +62,10 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(words, ["alpha", "bravo", "charlie", "delta"])
         first = derive_keypair(phrase, SAMPLE_WORDS)
         second = derive_keypair("alpha bravo charlie delta", SAMPLE_WORDS)
+        self.assertEqual(first.address, second.address)
+        self.assertEqual(len(first.secret_key), 32)
+        self.assertEqual(base58_decode(base58_encode(first.public_key)), first.public_key)
+
+    def test_recover_from_candidates_finds_target(self) -> None:
+        target = derive_keypair("alpha bravo charlie", SAMPLE_WORDS)
+        report = recover_from_candidates(
