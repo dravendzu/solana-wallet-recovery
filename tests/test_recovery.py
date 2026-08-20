@@ -69,3 +69,10 @@ class RecoveryTests(unittest.TestCase):
     def test_recover_from_candidates_finds_target(self) -> None:
         target = derive_keypair("alpha bravo charlie", SAMPLE_WORDS)
         report = recover_from_candidates(
+            ["delta echo foxtrot", "alpha bravo charlie", "golf hotel india"],
+            target.address,
+            SAMPLE_WORDS,
+        )
+        self.assertTrue(report.matched)
+        self.assertEqual(report.attempts, 2)
+        self.assertEqual(report.candidate, "alpha bravo charlie")
