@@ -83,3 +83,10 @@ class RecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             keypair_path = Path(tmp) / "id.json"
             keypair_path.write_text(json.dumps(list(secret_key)), encoding="utf-8")
+            loaded = load_keypair_file(keypair_path)
+            self.assertEqual(loaded.secret_key, secret_key)
+
+            salt = b"deterministic-salt"
+            iv = b"deterministic-iv"
+            payload = _build_keystore(record.secret_key, "asset-pass", salt, iv)
+            decrypted = decrypt_keystore(payload, "asset-pass")
