@@ -76,3 +76,10 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(report.matched)
         self.assertEqual(report.attempts, 2)
         self.assertEqual(report.candidate, "alpha bravo charlie")
+
+    def test_load_keypair_file_and_decrypt_keystore(self) -> None:
+        secret_key = bytes(range(32))
+        record = derive_keypair("alpha bravo charlie", SAMPLE_WORDS)
+        with tempfile.TemporaryDirectory() as tmp:
+            keypair_path = Path(tmp) / "id.json"
+            keypair_path.write_text(json.dumps(list(secret_key)), encoding="utf-8")
