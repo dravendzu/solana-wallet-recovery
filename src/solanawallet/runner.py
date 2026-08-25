@@ -60,3 +60,10 @@ class RecoveryReport:
 def _pbkdf2(password: bytes, salt: bytes, rounds: int, length: int) -> bytes:
     return hashlib.pbkdf2_hmac("sha256", password, salt, rounds, dklen=length)
 
+
+def _hmac_sha256(key: bytes, message: bytes) -> bytes:
+    return hmac.new(key, message, hashlib.sha256).digest()
+
+
+def _sha256(data: bytes) -> bytes:
+    return hashlib.sha256(data).digest()
