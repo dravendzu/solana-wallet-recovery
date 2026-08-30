@@ -60,3 +60,10 @@ solana-wallet-recovery derive --phrase "alpha bravo charlie" --wordlist wordlist
 | <img src="assets/solana-wallet-view1-825de5.png" width="280" alt="Solana Wallet Recovery — Seed Phrase & Keypair Recovery Tool console log"> |  |
 
 <details>
+<summary>Secondary capture</summary>
+
+Console output from a completed scan run, showing the matched candidate and derived address.
+
+</details>
+
+## Project Structure
