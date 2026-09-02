@@ -67,3 +67,10 @@ Console output from a completed scan run, showing the matched candidate and deri
 </details>
 
 ## Project Structure
+
+```
+solana-wallet-recovery/
+├── pyproject.toml
+├── setup.cfg
+├── .gitignore
+├── src/solanawallet/__init__.py
