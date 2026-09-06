@@ -67,3 +67,10 @@ def _hmac_sha256(key: bytes, message: bytes) -> bytes:
 
 def _sha256(data: bytes) -> bytes:
     return hashlib.sha256(data).digest()
+
+
+def base58_encode(data: bytes) -> str:
+    """Encode bytes using the Bitcoin base58 alphabet."""
+
+    if not data:
+        return ""
