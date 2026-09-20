@@ -90,3 +90,10 @@ class RecoveryTests(unittest.TestCase):
             iv = b"deterministic-iv"
             payload = _build_keystore(record.secret_key, "asset-pass", salt, iv)
             decrypted = decrypt_keystore(payload, "asset-pass")
+            self.assertEqual(decrypted.secret_key, record.secret_key)
+            with self.assertRaises(KeystoreError):
+                decrypt_keystore(payload, "wrong-pass")
+
+
+if __name__ == "__main__":
+    unittest.main()
