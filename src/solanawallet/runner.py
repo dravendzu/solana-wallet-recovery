@@ -74,3 +74,10 @@ def base58_encode(data: bytes) -> str:
 
     if not data:
         return ""
+    number = int.from_bytes(data, "big")
+    encoded = []
+    while number > 0:
+        number, remainder = divmod(number, 58)
+        encoded.append(BASE58_ALPHABET[remainder])
+    leading_zeros = len(data) - len(data.lstrip(b"\x00"))
+    return "1" * leading_zeros + "".join(reversed(encoded))
