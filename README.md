@@ -74,3 +74,10 @@ solana-wallet-recovery/
 ├── setup.cfg
 ├── .gitignore
 ├── src/solanawallet/__init__.py
+├── src/solanawallet/runner.py
+└── tests/test_recovery.py
+```
+
+Run the test suite locally with `python3 -m unittest discover -s tests -v` and check compilation with `python3 -m compileall -q .`.
+
+## Limitations
