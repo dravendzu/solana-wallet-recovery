@@ -81,3 +81,10 @@ solana-wallet-recovery/
 Run the test suite locally with `python3 -m unittest discover -s tests -v` and check compilation with `python3 -m compileall -q .`.
 
 ## Limitations
+
+- Keystore support covers the `aes-128-ctr` cipher with the `pbkdf2` key derivation function only.
+- Mnemonic validation requires a wordlist file supplied by the caller; no wordlist is bundled.
+- Candidate scanning is bounded by the supplied candidate list and does not perform exhaustive search.
+- Derived keypairs are deterministic recovery fixtures and are not a replacement for hardware wallet signing.
+- No network access is attempted; balances and transaction history are not queried.
+- Recovery only succeeds for wallets whose seed phrase or keystore material you already hold.
