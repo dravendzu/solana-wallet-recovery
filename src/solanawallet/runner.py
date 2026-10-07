@@ -81,3 +81,10 @@ def base58_encode(data: bytes) -> str:
         encoded.append(BASE58_ALPHABET[remainder])
     leading_zeros = len(data) - len(data.lstrip(b"\x00"))
     return "1" * leading_zeros + "".join(reversed(encoded))
+
+
+def base58_decode(text: str) -> bytes:
+    """Decode a base58 string into bytes."""
+
+    if not text:
+        return b""
