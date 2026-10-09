@@ -88,3 +88,10 @@ def base58_decode(text: str) -> bytes:
 
     if not text:
         return b""
+    number = 0
+    for char in text:
+        index = BASE58_ALPHABET.find(char)
+        if index < 0:
+            raise RecoveryError("invalid base58 character")
+        number = number * 58 + index
+    raw = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
