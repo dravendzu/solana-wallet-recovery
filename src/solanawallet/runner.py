@@ -95,3 +95,10 @@ def base58_decode(text: str) -> bytes:
             raise RecoveryError("invalid base58 character")
         number = number * 58 + index
     raw = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
+    leading_ones = len(text) - len(text.lstrip("1"))
+    return b"\x00" * leading_ones + raw
+
+
+def normalize_mnemonic(phrase: str, wordlist: Iterable[str]) -> list[str]:
+    """Normalise a mnemonic and validate every word against the wordlist."""
+
