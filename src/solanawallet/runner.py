@@ -102,3 +102,10 @@ def base58_decode(text: str) -> bytes:
 def normalize_mnemonic(phrase: str, wordlist: Iterable[str]) -> list[str]:
     """Normalise a mnemonic and validate every word against the wordlist."""
 
+    words = [word.strip().lower() for word in phrase.strip().split() if word.strip()]
+    if not words:
+        raise RecoveryError("mnemonic phrase is empty")
+    allowed = {word.strip().lower() for word in wordlist if word.strip()}
+    if not allowed:
+        raise RecoveryError("wordlist is empty")
+    invalid = [word for word in words if word not in allowed]
