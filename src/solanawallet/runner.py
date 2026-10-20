@@ -109,3 +109,10 @@ def normalize_mnemonic(phrase: str, wordlist: Iterable[str]) -> list[str]:
     if not allowed:
         raise RecoveryError("wordlist is empty")
     invalid = [word for word in words if word not in allowed]
+    if invalid:
+        raise RecoveryError("unknown mnemonic words: " + ", ".join(invalid))
+    return words
+
+
+def derive_keypair(phrase: str, wordlist: Iterable[str] | None = None) -> KeypairRecord:
+    """Derive a deterministic keypair record from a mnemonic phrase.
