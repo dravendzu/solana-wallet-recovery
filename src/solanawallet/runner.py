@@ -116,3 +116,10 @@ def normalize_mnemonic(phrase: str, wordlist: Iterable[str]) -> list[str]:
 
 def derive_keypair(phrase: str, wordlist: Iterable[str] | None = None) -> KeypairRecord:
     """Derive a deterministic keypair record from a mnemonic phrase.
+
+    The derivation is a local, deterministic construction intended for
+    recovery workflows and test fixtures. It uses PBKDF2-HMAC-SHA256 over
+    the normalised phrase and a fixed domain separator.
+    """
+
+    if wordlist is not None:
