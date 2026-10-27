@@ -130,3 +130,10 @@ def derive_keypair(phrase: str, wordlist: Iterable[str] | None = None) -> Keypai
             raise RecoveryError("mnemonic phrase is empty")
     seed = _pbkdf2(" ".join(words).encode("utf-8"), b"solana-wallet-recovery", 2048, 64)
     secret_key = seed[:32]
+    public_key = _sha256(b"solana-public" + secret_key)
+    return KeypairRecord(public_key=public_key, secret_key=secret_key)
+
+
+def load_keypair_file(path: str | Path) -> KeypairRecord:
+    """Load a Solana CLI keypair JSON file containing a byte array."""
+
