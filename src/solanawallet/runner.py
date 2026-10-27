@@ -137,3 +137,10 @@ def derive_keypair(phrase: str, wordlist: Iterable[str] | None = None) -> Keypai
 def load_keypair_file(path: str | Path) -> KeypairRecord:
     """Load a Solana CLI keypair JSON file containing a byte array."""
 
+    source = Path(path)
+    try:
+        raw = json.loads(source.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RecoveryError(f"unable to read keypair file: {exc}") from exc
+    if not isinstance(raw, list) or not all(isinstance(item, int) for item in raw):
+        raise RecoveryError("keypair file must contain a JSON array of integers")
