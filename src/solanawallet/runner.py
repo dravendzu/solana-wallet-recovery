@@ -123,3 +123,10 @@ def derive_keypair(phrase: str, wordlist: Iterable[str] | None = None) -> Keypai
     """
 
     if wordlist is not None:
+        words = normalize_mnemonic(phrase, wordlist)
+    else:
+        words = [word.strip().lower() for word in phrase.strip().split() if word.strip()]
+        if not words:
+            raise RecoveryError("mnemonic phrase is empty")
+    seed = _pbkdf2(" ".join(words).encode("utf-8"), b"solana-wallet-recovery", 2048, 64)
+    secret_key = seed[:32]
