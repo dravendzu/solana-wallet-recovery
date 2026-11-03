@@ -144,3 +144,9 @@ def load_keypair_file(path: str | Path) -> KeypairRecord:
         raise RecoveryError(f"unable to read keypair file: {exc}") from exc
     if not isinstance(raw, list) or not all(isinstance(item, int) for item in raw):
         raise RecoveryError("keypair file must contain a JSON array of integers")
+    if len(raw) not in (32, 64):
+        raise RecoveryError("keypair file must contain 32 or 64 bytes")
+    data = bytes(item & 0xFF for item in raw)
+    if len(data) == 64:
+        return KeypairRecord(public_key=data[32:], secret_key=data[:32])
+    public_key = _sha256(b"solana-public" + data)
