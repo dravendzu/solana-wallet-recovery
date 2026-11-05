@@ -150,3 +150,10 @@ def load_keypair_file(path: str | Path) -> KeypairRecord:
     if len(data) == 64:
         return KeypairRecord(public_key=data[32:], secret_key=data[:32])
     public_key = _sha256(b"solana-public" + data)
+    return KeypairRecord(public_key=public_key, secret_key=data)
+
+
+def _keystore_key(asset_password: str, salt: bytes, rounds: int) -> bytes:
+    return _pbkdf2(asset_password.encode("utf-8"), salt, rounds, 32)
+
+
