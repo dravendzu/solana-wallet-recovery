@@ -157,3 +157,10 @@ def _keystore_key(asset_password: str, salt: bytes, rounds: int) -> bytes:
     return _pbkdf2(asset_password.encode("utf-8"), salt, rounds, 32)
 
 
+def decrypt_keystore(data: dict, asset_password: str) -> KeypairRecord:
+    """Decrypt a Phantom-style keystore JSON object.
+
+    The expected schema contains ``crypto`` with ``cipher``, ``ciphertext``,
+    ``cipherparams.iv``, ``kdf``, ``kdfparams`` and ``mac``. Only the
+    ``aes-128-ctr`` style layout is supported by this offline helper.
+    """
