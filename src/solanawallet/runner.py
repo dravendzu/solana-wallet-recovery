@@ -171,3 +171,10 @@ def decrypt_keystore(data: dict, asset_password: str) -> KeypairRecord:
     try:
         cipher = crypto["cipher"]
         ciphertext = bytes.fromhex(crypto["ciphertext"])
+        iv = bytes.fromhex(crypto["cipherparams"]["iv"])
+        kdf = crypto["kdf"]
+        kdfparams = crypto["kdfparams"]
+        mac = crypto["mac"]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise KeystoreError(f"malformed keystore: {exc}") from exc
+    if cipher != "aes-128-ctr":
