@@ -164,3 +164,10 @@ def decrypt_keystore(data: dict, asset_password: str) -> KeypairRecord:
     ``cipherparams.iv``, ``kdf``, ``kdfparams`` and ``mac``. Only the
     ``aes-128-ctr`` style layout is supported by this offline helper.
     """
+
+    if not isinstance(data, dict) or "crypto" not in data:
+        raise KeystoreError("keystore missing crypto section")
+    crypto = data["crypto"]
+    try:
+        cipher = crypto["cipher"]
+        ciphertext = bytes.fromhex(crypto["ciphertext"])
