@@ -178,3 +178,10 @@ def decrypt_keystore(data: dict, asset_password: str) -> KeypairRecord:
     except (KeyError, TypeError, ValueError) as exc:
         raise KeystoreError(f"malformed keystore: {exc}") from exc
     if cipher != "aes-128-ctr":
+        raise KeystoreError("unsupported keystore cipher")
+    if kdf != "pbkdf2":
+        raise KeystoreError("unsupported keystore kdf")
+    try:
+        salt = bytes.fromhex(kdfparams["salt"])
+        rounds = int(kdfparams["c"])
+        dklen = int(kdfparams["dklen"])
