@@ -185,3 +185,10 @@ def decrypt_keystore(data: dict, asset_password: str) -> KeypairRecord:
         salt = bytes.fromhex(kdfparams["salt"])
         rounds = int(kdfparams["c"])
         dklen = int(kdfparams["dklen"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise KeystoreError(f"malformed kdf parameters: {exc}") from exc
+    derived = _keystore_key(asset_password, salt, rounds)[:dklen]
+    expected_mac = _hmac_sha256(derived[16:32], ciphertext).hex()
+    if not hmac.compare_digest(expected_mac, str(mac).lower()):
+        raise KeystoreError("keystore integrity check failed")
+    secret_key = _xor_stream(derived[:16], iv, ciphertext)
