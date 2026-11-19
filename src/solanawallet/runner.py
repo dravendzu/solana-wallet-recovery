@@ -192,3 +192,10 @@ def decrypt_keystore(data: dict, asset_password: str) -> KeypairRecord:
     if not hmac.compare_digest(expected_mac, str(mac).lower()):
         raise KeystoreError("keystore integrity check failed")
     secret_key = _xor_stream(derived[:16], iv, ciphertext)
+    if len(secret_key) < 32:
+        raise KeystoreError("decrypted key material is too short")
+    secret_key = secret_key[:32]
+    public_key = _sha256(b"solana-public" + secret_key)
+    return KeypairRecord(public_key=public_key, secret_key=secret_key)
+
+
