@@ -199,3 +199,10 @@ def decrypt_keystore(data: dict, asset_password: str) -> KeypairRecord:
     return KeypairRecord(public_key=public_key, secret_key=secret_key)
 
 
+def _xor_stream(key: bytes, iv: bytes, payload: bytes) -> bytes:
+    """Deterministic stream transform used for offline keystore fixtures."""
+
+    output = bytearray()
+    counter = 0
+    while len(output) < len(payload):
+        block = _hmac_sha256(key, iv + counter.to_bytes(4, "big"))
