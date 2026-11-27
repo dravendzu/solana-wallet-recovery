@@ -206,3 +206,10 @@ def _xor_stream(key: bytes, iv: bytes, payload: bytes) -> bytes:
     counter = 0
     while len(output) < len(payload):
         block = _hmac_sha256(key, iv + counter.to_bytes(4, "big"))
+        output.extend(block)
+        counter += 1
+    return bytes(a ^ b for a, b in zip(payload, output))
+
+
+def recover_from_candidates(
+    candidates: Sequence[str],
