@@ -213,3 +213,10 @@ def _xor_stream(key: bytes, iv: bytes, payload: bytes) -> bytes:
 
 def recover_from_candidates(
     candidates: Sequence[str],
+    target_address: str,
+    wordlist: Iterable[str] | None = None,
+) -> RecoveryReport:
+    """Scan a bounded candidate list for a target public address."""
+
+    attempts = 0
+    for candidate in candidates:
