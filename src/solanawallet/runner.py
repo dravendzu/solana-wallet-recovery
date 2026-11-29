@@ -220,3 +220,10 @@ def recover_from_candidates(
 
     attempts = 0
     for candidate in candidates:
+        attempts += 1
+        keypair = derive_keypair(candidate, wordlist)
+        if keypair.address == target_address:
+            return RecoveryReport(True, attempts, candidate, keypair)
+    return RecoveryReport(False, attempts, None, None)
+
+
