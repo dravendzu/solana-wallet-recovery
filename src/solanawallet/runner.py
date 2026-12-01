@@ -227,3 +227,10 @@ def recover_from_candidates(
     return RecoveryReport(False, attempts, None, None)
 
 
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="solana-wallet-recovery",
+        description="Offline Solana wallet seed phrase and keypair recovery tool",
+    )
+    sub = parser.add_subparsers(dest="command")
+
