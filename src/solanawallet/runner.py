@@ -234,3 +234,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command")
 
+    derive = sub.add_parser("derive", help="derive a keypair from a mnemonic")
+    derive.add_argument("--phrase", required=True)
+    derive.add_argument("--wordlist")
+
+    scan = sub.add_parser("scan", help="scan candidate phrases for an address")
+    scan.add_argument("--candidates", required=True)
