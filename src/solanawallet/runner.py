@@ -240,3 +240,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     scan = sub.add_parser("scan", help="scan candidate phrases for an address")
     scan.add_argument("--candidates", required=True)
+    scan.add_argument("--target", required=True)
+    scan.add_argument("--wordlist")
+
+    keypair = sub.add_parser("keypair", help="inspect a Solana CLI keypair file")
+    keypair.add_argument("--path", required=True)
+
+    keystore = sub.add_parser("keystore", help="decrypt a Phantom-style keystore")
