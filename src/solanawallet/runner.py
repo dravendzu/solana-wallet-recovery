@@ -247,3 +247,10 @@ def _build_parser() -> argparse.ArgumentParser:
     keypair.add_argument("--path", required=True)
 
     keystore = sub.add_parser("keystore", help="decrypt a Phantom-style keystore")
+    keystore.add_argument("--path", required=True)
+    keystore.add_argument("--asset-password", required=True)
+    return parser
+
+
+def _read_wordlist(path: str | None) -> list[str] | None:
+    if not path:
