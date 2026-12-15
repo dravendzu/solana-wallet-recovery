@@ -261,3 +261,10 @@ def _read_wordlist(path: str | None) -> list[str] | None:
 def run_cli(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+    if args.command == "derive":
+        record = derive_keypair(args.phrase, _read_wordlist(args.wordlist))
+        print(json.dumps({"address": record.address, "secret": record.to_json()}))
+        return 0
+    if args.command == "scan":
+        candidates = Path(args.candidates).read_text(encoding="utf-8").splitlines()
+        report = recover_from_candidates(candidates, args.target, _read_wordlist(args.wordlist))
