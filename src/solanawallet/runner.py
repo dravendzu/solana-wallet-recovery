@@ -254,3 +254,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _read_wordlist(path: str | None) -> list[str] | None:
     if not path:
+        return None
+    return Path(path).read_text(encoding="utf-8").split()
+
+
+def run_cli(argv: Sequence[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
