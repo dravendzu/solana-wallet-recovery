@@ -275,3 +275,10 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
         print(json.dumps({"address": record.address}))
         return 0
     if args.command == "keystore":
+        payload = json.loads(Path(args.path).read_text(encoding="utf-8"))
+        record = decrypt_keystore(payload, args.asset_password)
+        print(json.dumps({"address": record.address}))
+        return 0
+    parser.print_help()
+    return 2
+
