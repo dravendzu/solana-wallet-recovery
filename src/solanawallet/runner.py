@@ -268,3 +268,10 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
     if args.command == "scan":
         candidates = Path(args.candidates).read_text(encoding="utf-8").splitlines()
         report = recover_from_candidates(candidates, args.target, _read_wordlist(args.wordlist))
+        print(json.dumps({"matched": report.matched, "attempts": report.attempts}))
+        return 0 if report.matched else 1
+    if args.command == "keypair":
+        record = load_keypair_file(args.path)
+        print(json.dumps({"address": record.address}))
+        return 0
+    if args.command == "keystore":
