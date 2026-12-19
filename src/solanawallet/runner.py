@@ -282,3 +282,10 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
     parser.print_help()
     return 2
 
+
+def main() -> None:
+    raise SystemExit(run_cli())
+
+
+if __name__ == "__main__":
+    main()
